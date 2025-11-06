@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>బాలుసుమూడి వార్తలు | Balusumoodi News</title>
+  <link rel="icon" href="https://img.icons8.com/color/48/village.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; margin: 0; padding: 0; }
+    header { background: #1d4350; color: white; text-align: center; padding: 1rem; position: relative; }
+    .lang-toggle {
+      position: absolute; right: 15px; top: 15px;
+      background: white; color: #1d4350; padding: 5px 12px;
+      cursor: pointer; border-radius: 20px; font-weight: bold;
+    }
+    nav { margin-top: 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color:white; text-decoration:none; padding: 8px 15px; border: 1px solid white; border-radius: 20px; transition: 0.3s; }
+    nav a:hover { background: white; color: #1d4350; }
+    main { padding: 2rem; max-width: 800px; margin: auto; }
+    .news-card { background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-left: 4px solid #1d4350; }
+    .news-card h3 { margin-top: 0; color: #1d4350; }
+    .news-card p { color: #555; line-height: 1.5; }
+    footer { background: #1d4350; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle" onclick="toggleLanguage()">English</div>
+  <header>
+    <h1 id="page-title">బాలుసుమూడి గ్రామ వార్తలు</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> <span id="nav-home">హోం</span></a>
+      <a href="schemes.html"><i class="fas fa-landmark"></i> <span id="nav-schemes">పథకాలు</span></a>
+      <a href="farming.html"><i class="fas fa-tractor"></i> <span id="nav-farming">వ్యవసాయం</span></a>
+      <a href="health.html"><i class="fas fa-heartbeat"></i> <span id="nav-health">ఆరోగ్యం</span></a>
+      <a href="prices.html"><i class="fas fa-rupee-sign"></i> <span id="nav-prices">ధరలు</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 id="news-heading" style="text-align: center; color: #1d4350; margin-bottom: 30px;">తాజా వార్తలు (Latest News)</h2>
+    <div id="news-list">
+      <div class="news-card">
+        <h3 id="n1-title">జిల్లాలో భారీ వర్షాలు - రైతులు అప్రమత్తంగా ఉండాలి</h3>
+        <p id="n1-desc">రాగల మూడు రోజుల్లో భారీ వర్షాలు కురిసే అవకాశం ఉందని వాతావరణ శాఖ తెలిపింది. రైతులు తమ పంట పొలాల్లో నీరు నిల్వ ఉండకుండా జాగ్రత్తలు తీసుకోవాలి.</p>
+      </div>
+      <div class="news-card">
+        <h3 id="n2-title">రేపు మండల ఆఫీసులో ఆధార్ అప్డేట్ క్యాంప్</h3>
+        <p id="n2-desc">గ్రామస్తుల సౌకర్యార్థం రేపు ఉదయం 10 గంటల నుండి సాయంత్రం 4 గంటల వరకు మండల ఆఫీసులో ప్రత్యేక ఆధార్ అప్డేట్ క్యాంప్ నిర్వహించబడుతుంది.</p>
+      </div>
+      <div class="news-card">
+        <h3 id="n3-title">కొత్త పెన్షన్ కార్డుల పంపిణీ ప్రారంభం</h3>
+        <p id="n3-desc">అర్హులైన లబ్ధిదారులకు కొత్త ఎన్టీఆర్ భరోసా పెన్షన్ కార్డుల పంపిణీని గ్రామ సచివాలయం ద్వారా ప్రారంభించారు.</p>
+      </div>
+      <div class="news-card">
+        <h3 id="n4-title">పొలాల్లో ఎలుకల నివారణకు సూచనలు</h3>
+        <p id="n4-desc">వరి పొలాల్లో ఎలుకల బెడద ఎక్కువైంది. దీని నివారణకు రైతులు సామూహికంగా విషపు ఎరలను ఉపయోగించాలని వ్యవసాయ అధికారి సూచించారు.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 బాలుసుమూడి గ్రామ పోర్టల్</footer>
+
+  <script>
+    let isTelugu = true;
+    function toggleLanguage() {
+      isTelugu = !isTelugu;
+      document.querySelector(".lang-toggle").innerText = isTelugu ? "English" : "తెలుగు";
+      document.getElementById("page-title").innerText = isTelugu ? "బాలుసుమూడి గ్రామ వార్తలు" : "Balusumoodi Village News";
+      document.getElementById("nav-home").innerText = isTelugu ? "హోం" : "Home";
+      document.getElementById("nav-schemes").innerText = isTelugu ? "పథకాలు" : "Schemes";
+      document.getElementById("nav-farming").innerText = isTelugu ? "వ్యవసాయం" : "Farming";
+      document.getElementById("nav-health").innerText = isTelugu ? "ఆరోగ్యం" : "Health";
+      document.getElementById("nav-prices").innerText = isTelugu ? "ధరలు" : "Prices";
+      document.getElementById("news-heading").innerText = isTelugu ? "తాజా వార్తలు (Latest News)" : "Latest News";
+
+      // Translate Static News
+      document.getElementById("n1-title").innerText = isTelugu ? "జిల్లాలో భారీ వర్షాలు - రైతులు అప్రమత్తంగా ఉండాలి" : "Heavy rains in district - Farmers to stay alert";
+      document.getElementById("n1-desc").innerText = isTelugu ? "రాగల మూడు రోజుల్లో భారీ వర్షాలు కురిసే అవకాశం ఉందని వాతావరణ శాఖ తెలిపింది. రైతులు తమ పంట పొలాల్లో నీరు నిల్వ ఉండకుండా జాగ్రత్తలు తీసుకోవాలి." : "IMD predicts heavy rains for next 3 days. Farmers are advised to drain excess water from fields.";
+      document.getElementById("n2-title").innerText = isTelugu ? "రేపు మండల ఆఫీసులో ఆధార్ అప్డేట్ క్యాంప్" : "Special Aadhaar Update Camp tomorrow";
+      document.getElementById("n2-desc").innerText = isTelugu ? "గ్రామస్తుల సౌకర్యార్థం రేపు ఉదయం 10 గంటల నుండి సాయంత్రం 4 గంటల వరకు మండల ఆఫీసులో ప్రత్యేక ఆధార్ అప్డేట్ క్యాంప్ నిర్వహించబడుతుంది." : "A special Aadhaar update camp will be held at Mandal office tomorrow from 10 AM to 4 PM for villagers.";
+      document.getElementById("n3-title").innerText = isTelugu ? "కొత్త పెన్షన్ కార్డుల పంపిణీ ప్రారంభం" : "Distribution of new pension cards started";
+      document.getElementById("n3-desc").innerText = isTelugu ? "అర్హులైన లబ్ధిదారులకు కొత్త ఎన్టీఆర్ భరోసా పెన్షన్ కార్డుల పంపిణీని గ్రామ సచివాలయం ద్వారా ప్రారంభించారు." : "New NTR Bharosa pension cards are being distributed to eligible beneficiaries through the Village Secretariat.";
+      document.getElementById("n4-title").innerText = isTelugu ? "పొలాల్లో ఎలుకల నివారణకు సూచనలు" : "Tips for rat control in paddy fields";
+      document.getElementById("n4-desc").innerText = isTelugu ? "వరి పొలాల్లో ఎలుకల బెడద ఎక్కువైంది. దీని నివారణకు రైతులు సామూహికంగా విషపు ఎరలను ఉపయోగించాలని వ్యవసాయ అధికారి సూచించారు." : "Rat infestation has increased in paddy fields. Agriculture officer advises collective use of poison bait by farmers.";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>బాలుసుమూడి ఆరోగ్యం | Balusumoodi Health</title>
+  <link rel="icon" href="https://img.icons8.com/color/48/village.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; background:#fffaf0; color:#333;}
+    header { background:#c0392b; color:white; text-align:center; padding:1rem; position: relative; }
+    .lang-toggle {
+      position: absolute; top: 15px; right: 20px;
+      background: #ffffff; color: #c0392b; padding: 5px 12px;
+      cursor: pointer; border-radius: 20px; font-weight: bold;
+    }
+    nav { margin-top: 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color:white; text-decoration:none; padding: 8px 15px; border: 1px solid white; border-radius: 20px; transition: 0.3s; }
+    nav a:hover { background: white; color: #c0392b; }
+    main { padding:2rem; max-width: 1000px; margin: auto; }
+    .grid-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+    .card { background:white; border-radius:10px; overflow:hidden; box-shadow:0 3px 6px rgba(0,0,0,0.1); transition: transform 0.3s; border-top: 4px solid #c0392b; }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width:100%; height:150px; object-fit:cover; }
+    .card-content { padding:1.2rem; }
+    .card-content h3 { margin:0 0 .5rem; color: #c0392b; }
+    .emergency-banner { background: #ffebee; color: #c62828; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #ef9a9a; }
+    footer { background:#c0392b; color:white; text-align:center; padding:1rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle" onclick="toggleLanguage()">English</div>
+  <header>
+    <h1 id="page-title">బాలుసుమూడి ఆరోగ్య సమాచారం</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> <span id="nav-home">హోం</span></a>
+      <a href="schemes.html"><i class="fas fa-landmark"></i> <span id="nav-schemes">పథకాలు</span></a>
+      <a href="farming.html"><i class="fas fa-tractor"></i> <span id="nav-farming">వ్యవసాయం</span></a>
+      <a href="news.html"><i class="fas fa-newspaper"></i> <span id="nav-news">వార్తలు</span></a>
+      <a href="prices.html"><i class="fas fa-rupee-sign"></i> <span id="nav-prices">ధరలు</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="emergency-banner">
+        <h3><i class="fas fa-ambulance"></i> అత్యవసర సహాయం (Emergency)</h3>
+        <p><strong>అంబులెన్స్ (Ambulance): 108 | ఆరోగ్య సలహా (Health Advice): 104</strong></p>
+    </div>
+
+    <div class="grid-container">
+      <div class="card">
+        <img src="https://up.yimg.com/ib/th/id/OIP.52uSPSD0TAvm1FKRr2fIhwHaE8?pid=Api&rs=1&c=1&qlt=95&w=155&h=103" alt="Clean Water">
+        <div class="card-content">
+          <h3 id="h1-title">పరిశుభ్రమైన నీరు (Clean Water)</h3>
+          <p id="h1-desc">కాచి చల్లార్చిన నీటిని తాగడం ద్వారా టైఫాయిడ్, కలరా వంటి వ్యాధుల నుండి రక్షణ పొందవచ్చు. (Drink boiled and cooled water to prevent diseases like typhoid.)</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://up.yimg.com/ib/th/id/OIP.nzaIDeBq8ECIUYoxGNxAhAHaH5?pid=Api&rs=1&c=1&qlt=95&w=98&h=104" alt="Sanitation">
+        <div class="card-content">
+          <h3 id="h2-title">పారిశుధ్యం (Sanitation)</h3>
+          <p id="h2-desc">మీ ఇంటి పరిసరాల్లో నీరు నిల్వ ఉండకుండా చూసుకోండి. దోమల వ్యాప్తిని అరికట్టండి. (Prevent water stagnation around homes to stop mosquitoes.)</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.pexels.com/photos/3768114/pexels-photo-3768114.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Women Health">
+        <div class="card-content">
+          <h3 id="h3-title">మహిళా ఆరోగ్యం (Women's Health)</h3>
+          <p id="h3-desc">గర్భిణీ స్త్రీలు అంగన్వాడీ కేంద్రంలో క్రమం తప్పకుండా చెకప్ చేయించుకోవాలి. (Pregnant women should get regular checkups at Anganwadi centers.)</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://up.yimg.com/ib/th/id/OIP.9RurwJpxhu3GqBjYusX1xwHaHa?pid=Api&rs=1&c=1&qlt=95&w=107&h=107" alt="First Aid">
+        <div class="card-content">
+          <h3 id="h4-title">ప్రథమ చికిత్స (First Aid)</h3>
+          <p id="h4-desc">పాము కాటు లేదా గాయాలైనప్పుడు వెంటనే దగ్గరిలోని PHC (ఆసుపత్రి) కి వెళ్ళండి. (Visit nearest PHC immediately for snake bites or injuries.)</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 బాలుసుమూడి గ్రామ పోర్టల్</footer>
+
+  <script>
+    let isTelugu = true;
+    function toggleLanguage() {
+      isTelugu = !isTelugu;
+      document.querySelector('.lang-toggle').innerText = isTelugu ? 'English' : 'తెలుగు';
+      document.getElementById('page-title').innerText = isTelugu ? 'బాలుసుమూడి ఆరోగ్య సమాచారం' : 'Balusumoodi Health Info';
+      document.getElementById('nav-home').innerText = isTelugu ? 'హోం' : 'Home';
+      document.getElementById('nav-schemes').innerText = isTelugu ? 'పథకాలు' : 'Schemes';
+      document.getElementById('nav-farming').innerText = isTelugu ? 'వ్యవసాయం' : 'Farming';
+      document.getElementById('nav-news').innerText = isTelugu ? 'వార్తలు' : 'News';
+      document.getElementById('nav-prices').innerText = isTelugu ? 'ధరలు' : 'Prices';
+
+      document.getElementById('h1-title').innerText = isTelugu ? 'పరిశుభ్రమైన నీరు (Clean Water)' : 'Clean Water';
+      document.getElementById('h1-desc').innerText = isTelugu ? 'కాచి చల్లార్చిన నీటిని తాగడం ద్వారా టైఫాయిడ్, కలరా వంటి వ్యాధుల నుండి రక్షణ పొందవచ్చు.' : 'Drink boiled and cooled water to prevent diseases like typhoid.';
+      document.getElementById('h2-title').innerText = isTelugu ? 'పారిశుధ్యం (Sanitation)' : 'Sanitation';
+      document.getElementById('h2-desc').innerText = isTelugu ? 'మీ ఇంటి పరిసరాల్లో నీరు నిల్వ ఉండకుండా చూసుకోండి. దోమల వ్యాప్తిని అరికట్టండి.' : 'Prevent water stagnation around homes to stop mosquitoes.';
+      document.getElementById('h3-title').innerText = isTelugu ? 'మహిళా ఆరోగ్యం (Women\'s Health)' : 'Women\'s Health';
+      document.getElementById('h3-desc').innerText = isTelugu ? 'గర్భిణీ స్త్రీలు అంగన్వాడీ కేంద్రంలో క్రమం తప్పకుండా చెకప్ చేయించుకోవాలి.' : 'Pregnant women should get regular checkups at Anganwadi centers.';
+      document.getElementById('h4-title').innerText = isTelugu ? 'ప్రథమ చికిత్స (First Aid)' : 'First Aid';
+      document.getElementById('h4-desc').innerText = isTelugu ? 'పాము కాటు లేదా గాయాలైనప్పుడు వెంటనే దగ్గరిలోని PHC (ఆసుపత్రి) కి వెళ్ళండి.' : 'Visit nearest PHC immediately for snake bites or injuries.';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>బాలుసుమూడి గ్రామ పోర్టల్ | Balusumoodi Village Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="https://img.icons8.com/color/48/village.png" type="image/png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #e0f2f1, #ffffff);
+      color: #222;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #004d40;
+      color: white;
+      padding: 1.2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .lang-toggle {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #ffffff;
+      color: #004d40;
+      padding: 6px 14px;
+      cursor: pointer;
+      border-radius: 20px;
+      font-weight: bold;
+      border: 1px solid #004d40;
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .lang-toggle:hover {
+      background: #004d40;
+      color: #ffffff;
+    }
+
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 1rem;
+      animation: fadeIn 1s ease;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #004d40;
+      border: 2px solid #004d40;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar a:hover {
+      background-color: #004d40;
+      color: #ffffff;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    main h2 {
+      color: #00695c;
+      font-size: 28px;
+      margin-bottom: 1rem;
+    }
+
+    main p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: #004d40;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    footer a {
+        color: #80cbc4;
+        text-decoration: none;
+        margin: 0 10px;
+    }
+    footer a:hover {
+        text-decoration: underline;
+        color: white;
+    }
+
+    .ticker-wrap {
+      background: #d32f2f;
+      color: white;
+      padding: 8px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .navbar { flex-direction: column; gap: 10px; }
+      .navbar a { width: 80%; justify-content: center; margin: auto; }
+      .lang-toggle { top: 55px; right: 10px; font-size: 12px; padding: 5px 8px; }
+      header { padding-top: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ticker-wrap">
+    <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+       📢 గమనిక: పోలియో చుక్కల కార్యక్రమం ఆదివారం నాడు పంచాయతీ ఆఫీసులో ఉంటుంది. || 🚨 అత్యవసర నంబర్లు: పోలీస్: 100 | అంబులెన్స్: 108 | రైతు భరోసా: 155251
+    </marquee>
+  </div>
+
+  <div class="lang-toggle" onclick="toggleLanguage()">English</div>
+
+  <header>
+    <h1 id="title">బాలుసుమూడి గ్రామ పోర్టల్</h1>
+    <div class="navbar">
+      <a href="schemes.html" id="nav-schemes"><i class="fas fa-landmark"></i><span>పథకాలు</span></a>
+      <a href="farming.html" id="nav-farming"><i class="fas fa-tractor"></i><span>వ్యవసాయం</span></a>
+      <a href="health.html" id="nav-health"><i class="fas fa-notes-medical"></i><span>ఆరోగ్యము</span></a>
+      <a href="news.html" id="nav-news"><i class="fas fa-newspaper"></i><span>వార్తలు</span></a>
+      <a href="prices.html" id="nav-prices"><i class="fas fa-rupee-sign"></i><span>ధరలు</span></a>
+      <a href="#" onclick="alert('వినియోగదారుని మార్గదర్శి త్వరలో వస్తుంది! (User Guide Coming Soon!)')" id="nav-help"><i class="fas fa-question-circle"></i><span>సహాయం</span></a>
+    </div>
+  </header>
+
+  <main style="position: relative; min-height: calc(100vh - 180px);">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://up.yimg.com/ib/th/id/OIP.K1JzuBeHbJCTms47CY8VCgHaE8?pid=Api&rs=1&c=1&qlt=95&w=156&h=104') no-repeat center center; background-size: cover; opacity: 0.15; z-index: -1;"></div>
+
+    <div style="position: relative; z-index: 1;">
+      <h2 id="welcome">గ్రామ అభివృద్ధికి సమాచార కేంద్రం</h2>
+      <p id="intro">
+        ఈ పోర్టల్ బాలుసుమూడి గ్రామస్తులకు, రైతులకు ప్రభుత్వ పథకాలు, వ్యవసాయ సూచనలు, ఆరోగ్య సమాచారం మరియు మార్కెట్ ధరల వివరాలను అందించేందుకు రూపొందించబడింది.
+      </p>
+
+      <hr style="margin: 2rem 0; border: 0; border-top: 2px solid #004d40; opacity: 0.3;">
+
+      <div class="weather-container" style="margin-top: 20px;">
+        <h3 id="weather-title" style="color: #004d40; margin-bottom: 10px;">ప్రస్తుత వాతావరణం (భీమవరం)</h3>
+        <a class="weatherwidget-io" href="https://forecast7.com/en/16d5481d53/bhimavaram/" data-label_1="BHIMAVARAM" data-label_2="WEATHER" data-theme="original" style="display: block; pointer-events: none; cursor: default;">BHIMAVARAM WEATHER</a>
+        <script>
+        !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+        </script>
+      </div>
+
+    </div>
+  </main>
+
+  <div style="background: #e0f2f1; color: #004d40; padding: 15px; text-align: center; font-size: 0.9rem; border-top: 4px solid #004d40;">
+      <p>Developed by <strong>SRKR Engineering College</strong> Students (Dept of AI&DS) for Balusumoodi Village.</p>
+  </div>
+
+  <footer>
+    <div style="margin-bottom: 10px;">
+      <a href="index.html" id="flink-home">Home</a> |
+      <a href="schemes.html" id="flink-schemes">Schemes</a> |
+      <a href="farming.html" id="flink-farming">Farming</a> |
+      <a href="health.html" id="flink-health">Health</a>
+    </div>
+    &copy; 2025 బాలుసుమూడి గ్రామ పోర్టల్ | Balusumoodi Village Portal
+  </footer>
+
+  <script>
+    let isTelugu = true;
+
+    function toggleLanguage() {
+      isTelugu = !isTelugu;
+      document.querySelector('.lang-toggle').innerText = isTelugu ? 'English' : 'తెలుగు';
+      document.getElementById('title').innerText = isTelugu ? 'బాలుసుమూడి గ్రామ పోర్టల్' : 'Balusumoodi Village Portal';
+      document.getElementById('nav-schemes').innerHTML = isTelugu ? '<i class="fas fa-landmark"></i> <span>పథకాలు</span>' : '<i class="fas fa-landmark"></i> <span>Schemes</span>';
+      document.getElementById('nav-farming').innerHTML = isTelugu ? '<i class="fas fa-tractor"></i> <span>వ్యవసాయం</span>' : '<i class="fas fa-tractor"></i> <span>Farming</span>';
+      document.getElementById('nav-health').innerHTML = isTelugu ? '<i class="fas fa-notes-medical"></i> <span>ఆరోగ్యము</span>' : '<i class="fas fa-notes-medical"></i> <span>Health</span>';
+      document.getElementById('nav-news').innerHTML = isTelugu ? '<i class="fas fa-newspaper"></i> <span>వార్తలు</span>' : '<i class="fas fa-newspaper"></i> <span>News</span>';
+      document.getElementById('nav-prices').innerHTML = isTelugu ? '<i class="fas fa-rupee-sign"></i> <span>ధరలు</span>' : '<i class="fas fa-rupee-sign"></i> <span>Prices</span>';
+      document.getElementById('nav-help').innerHTML = isTelugu ? '<i class="fas fa-question-circle"></i> <span>సహాయం</span>' : '<i class="fas fa-question-circle"></i> <span>Help</span>';
+      document.getElementById('welcome').innerText = isTelugu ? 'గ్రామ అభివృద్ధికి సమాచార కేంద్రం' : 'Information Hub for Village Development';
+      document.getElementById('intro').innerText = isTelugu ? 'ఈ పోర్టల్ బాలుసుమూడి గ్రామస్తులకు, రైతులకు ప్రభుత్వ పథకాలు, వ్యవసాయ సూచనలు, ఆరోగ్య సమాచారం మరియు మార్కెట్ ధరల వివరాలను అందించేందుకు రూపొందించబడింది.' : 'This portal is designed to provide Balusumoodi villagers and farmers with government schemes, farming tips, health info, and market prices.';
+      document.getElementById('weather-title').innerText = isTelugu ? 'ప్రస్తుత వాతావరణం (భీమవరం)' : 'Current Weather (Bhimavaram)';
+
+      // Footer links translation
+      document.getElementById('flink-home').innerText = isTelugu ? 'హోం' : 'Home';
+      document.getElementById('flink-schemes').innerText = isTelugu ? 'పథకాలు' : 'Schemes';
+      document.getElementById('flink-farming').innerText = isTelugu ? 'వ్యవసాయం' : 'Farming';
+      document.getElementById('flink-health').innerText = isTelugu ? 'ఆరోగ్యం' : 'Health';
+    }
+  </script>
+</body>
+</html>

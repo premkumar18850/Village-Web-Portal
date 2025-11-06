@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>బాలుసుమూడి పథకాలు | Balusumoodi Schemes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="https://img.icons8.com/color/48/village.png" type="image/png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3f3f3; margin: 0; padding: 0; }
+    header { background: #006400; color: white; text-align: center; padding: 1rem; position: relative; }
+    .lang-toggle {
+      position: absolute; right: 15px; top: 15px;
+      background: white; color: #006400; border: none; padding: 5px 12px;
+      cursor: pointer; border-radius: 20px; font-weight: bold;
+    }
+    nav { margin-top: 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color:white; text-decoration:none; padding: 8px 15px; border: 1px solid white; border-radius: 20px; transition: 0.3s; }
+    nav a:hover { background: white; color: #006400; }
+
+    .controls { max-width: 800px; margin: 1rem auto; padding: 0 1rem; display: flex; flex-direction: column; gap: 10px; }
+    .search-box { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; width: 100%; box-sizing: border-box; }
+    .filters { text-align: center; }
+    .filters button { margin: 5px; padding: 8px 15px; cursor: pointer; border: none; border-radius: 20px; background-color: #ddd; transition: 0.3s; }
+    .filters button.active, .filters button:hover { background-color: #006400; color: white; }
+
+    .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 1rem; max-width: 1000px; margin: auto; }
+    .card { background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); padding: 1.2rem; border-left: 5px solid #006400; }
+    .card h3 { color: #006400; margin-top: 0; }
+    footer { background: #006400; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="page-title">బాలుసుమూడి ప్రభుత్వ పథకాలు</h1>
+    <div class="lang-toggle" onclick="toggleLanguage()">English</div>
+    <nav>
+        <a href="index.html"><i class="fas fa-home"></i> <span id="nav-home">హోం</span></a>
+        <a href="farming.html"><i class="fas fa-tractor"></i> <span id="nav-farming">వ్యవసాయం</span></a>
+        <a href="health.html"><i class="fas fa-notes-medical"></i> <span id="nav-health">ఆరోగ్యము</span></a>
+        <a href="news.html"><i class="fas fa-newspaper"></i> <span id="nav-news">వార్తలు</span></a>
+        <a href="prices.html"><i class="fas fa-rupee-sign"></i> <span id="nav-prices">ధరలు</span></a>
+    </nav>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" onkeyup="filterSchemes()" placeholder="పథకాన్ని వెతకండి (ఉదా: పింఛను) / Search schemes...">
+    <div class="filters">
+      <button class="active" onclick="setCategory('all', this)" id="btn-all">అన్నీ (All)</button>
+      <button onclick="setCategory('central', this)" id="btn-central">కేంద్రం (Central)</button>
+      <button onclick="setCategory('state', this)" id="btn-state">రాష్ట్రం (State)</button>
+    </div>
+  </div>
+
+  <div class="container" id="scheme-container">
+    </div>
+
+  <footer>
+    &copy; 2025 బాలుసుమూడి గ్రామ పోర్టల్
+  </footer>
+
+  <script>
+    let isTelugu = true;
+    let currentCategory = 'all';
+
+    // UPDATED SCHEME NAMES FOR 2025 (NTR / Annadata)
+    const schemes = [
+      {
+        category: "central",
+        en: { name: "PM-Kisan Samman Nidhi", description: "₹6000/year financial support to farmers in 3 installments.", eligibility: "All landholding farmer families." },
+        te: { name: "పీఎం-కిసాన్ సమ్మాన్ నిధి", description: "రైతులకు పెట్టుబడి సాయంగా సంవత్సరానికి ₹6000 మూడు విడతల్లో అందిస్తారు.", eligibility: "భూమి ఉన్న ప్రతి రైతు కుటుంబం." }
+      },
+      {
+        category: "state",
+        en: { name: "NTR Aarogyasri (Health Card)", description: "Free medical treatment up to ₹25 Lakhs in hospitals.", eligibility: "All families with Rice Card (White Card)." },
+        te: { name: "ఎన్టీఆర్ ఆరోగ్యశ్రీ (హెల్త్ కార్డ్)", description: "ఆసుపత్రుల్లో ₹25 లక్షల వరకు ఉచిత వైద్యం.", eligibility: "బియ్యం కార్డు ఉన్న ప్రతి కుటుంబం." }
+      },
+      {
+        category: "state",
+        en: { name: "NTR Bharosa Pension", description: "Monthly pension increased to ₹4,000 for old age, widows.", eligibility: "60+ years age, BPL families." },
+        te: { name: "ఎన్టీఆర్ భరోసా పెన్షన్", description: "అవ్వాతాతలకు, వితంతువులకు నెలవారీ పెన్షన్ ₹4,000.", eligibility: "60 ఏళ్లు నిండిన పేద వారు." }
+      },
+      {
+        category: "state",
+        en: { name: "Annadata Sukhibhava", description: "Financial assistance of ₹20,000/year to farmers (including PM-Kisan).", eligibility: "Farmers and tenant farmers." },
+        te: { name: "అన్నదాత సుఖీభవ", description: "రైతులకు ఏటా ₹20,000 ఆర్థిక సాయం (పీఎం-కిసాన్ తో కలిపి).", eligibility: "రైతులు మరియు కౌలు రైతులు." }
+      },
+      {
+        category: "state",
+        en: { name: "Thalliki Vandanam (Mother's Salute)", description: "₹15,000/year for sending children to school (replaces Amma Vodi).", eligibility: "Mothers sending kids to school." },
+        te: { name: "తల్లికి వందనం", description: "పిల్లలను బడికి పంపే తల్లులకు ఏటా ₹15,000 ఆర్థిక సాయం.", eligibility: "పిల్లలను బడికి పంపే ప్రతి తల్లి." }
+      },
+      {
+        category: "state",
+        en: { name: "Deepam Scheme (Free Cylinders)", description: "3 Free Gas Cylinders per year for every household.", eligibility: "All eligible BPL households." },
+        te: { name: "దీపం పథకం (ఉచిత గ్యాస్)", description: "ప్రతి ఇంటికి ఏడాదికి 3 ఉచిత గ్యాస్ సిలిండర్లు.", eligibility: "అర్హులైన పేద కుటుంబాలు." }
+      },
+       {
+        category: "central",
+        en: { name: "PM Fasal Bima Yojana (Crop Insurance)", description: "Insurance coverage for crop loss due to natural calamities.", eligibility: "Farmers growing notified crops." },
+        te: { name: "ఫసల్ బీమా యోజన (పంటల బీమా)", description: "ప్రకృతి విపత్తుల వల్ల పంట నష్టపోతే బీమా పరిహారం అందుతుంది.", eligibility: "నోటిఫై చేసిన పంటలు వేసే రైతులు." }
+      }
+    ];
+
+    function renderSchemes() {
+      const container = document.getElementById('scheme-container');
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      container.innerHTML = '';
+
+      schemes.forEach(scheme => {
+        const info = isTelugu ? scheme.te : scheme.en;
+        const matchesCategory = (currentCategory === 'all' || scheme.category === currentCategory);
+        const matchesSearch = info.name.toLowerCase().includes(searchTerm) || info.description.toLowerCase().includes(searchTerm);
+
+        if (matchesCategory && matchesSearch) {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${info.name}</h3>
+            <p><strong>${isTelugu ? 'వివరణ' : 'Description'}:</strong> ${info.description}</p>
+            <p style="color: #555;"><strong>${isTelugu ? 'అర్హత' : 'Eligibility'}:</strong> ${info.eligibility}</p>
+          `;
+          container.appendChild(card);
+        }
+      });
+
+      if (container.innerHTML === '') {
+        container.innerHTML = `<p style="text-align:center; width:100%;">${isTelugu ? 'ఫలితాలు కనుగొనబడలేదు.' : 'No schemes found.'}</p>`;
+      }
+    }
+
+    function setCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSchemes();
+    }
+
+    function filterSchemes() {
+      renderSchemes();
+    }
+
+    function toggleLanguage() {
+      isTelugu = !isTelugu;
+      document.querySelector('.lang-toggle').innerText = isTelugu ? 'English' : 'తెలుగు';
+      document.getElementById('page-title').innerText = isTelugu ? 'బాలుసుమూడి ప్రభుత్వ పథకాలు' : 'Balusumoodi Govt Schemes';
+      document.getElementById('searchInput').placeholder = isTelugu ? 'పథకాన్ని వెతకండి...' : 'Search schemes...';
+      document.getElementById('nav-home').innerText = isTelugu ? 'హోం' : 'Home';
+      document.getElementById('nav-farming').innerText = isTelugu ? 'వ్యవసాయం' : 'Farming';
+      document.getElementById('nav-health').innerText = isTelugu ? 'ఆరోగ్యము' : 'Health';
+      document.getElementById('nav-news').innerText = isTelugu ? 'వార్తలు' : 'News';
+      document.getElementById('nav-prices').innerText = isTelugu ? 'ధరలు' : 'Prices';
+      document.getElementById('btn-all').innerText = isTelugu ? 'అన్నీ (All)' : 'All';
+      document.getElementById('btn-central').innerText = isTelugu ? 'కేంద్రం (Central)' : 'Central';
+      document.getElementById('btn-state').innerText = isTelugu ? 'రాష్ట్రం (State)' : 'State';
+      renderSchemes();
+    }
+
+    renderSchemes();
+  </script>
+</body>
+</html>

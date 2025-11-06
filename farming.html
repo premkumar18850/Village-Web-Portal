@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>బాలుసుమూడి వ్యవసాయం | Balusumoodi Farming</title>
+  <link rel="icon" href="https://img.icons8.com/color/48/village.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; background:#eef9f3; color:#333;}
+    header { background:#2e8b57; color:white; text-align:center; padding:1rem; position: relative; }
+    .lang-toggle {
+      position: absolute; top: 15px; right: 20px;
+      background: #ffffff; color: #2e8b57; padding: 5px 12px;
+      cursor: pointer; border-radius: 20px; font-weight: bold;
+    }
+    nav { margin-top: 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color:white; text-decoration:none; padding: 8px 15px; border: 1px solid white; border-radius: 20px; transition: 0.3s; }
+    nav a:hover { background: white; color: #2e8b57; }
+    main { padding:2rem; max-width: 1000px; margin: auto; }
+    .weather-section { background: white; padding: 15px; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .grid-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .card { background:white; border-radius:10px; overflow:hidden; box-shadow:0 3px 6px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width:100%; height:160px; object-fit:cover; }
+    .card-content { padding:1.2rem; }
+    .card-content h3 { margin:0 0 .5rem; color: #2e8b57; }
+    footer { background:#2e8b57; color:white; text-align:center; padding:1rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle" onclick="toggleLanguage()">English</div>
+  <header>
+    <h1 id="page-title">బాలుసుమూడి వ్యవసాయ సమాచారం</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> <span id="nav-home">హోం</span></a>
+      <a href="schemes.html"><i class="fas fa-landmark"></i> <span id="nav-schemes">పథకాలు</span></a>
+      <a href="news.html"><i class="fas fa-newspaper"></i> <span id="nav-news">వార్తలు</span></a>
+      <a href="prices.html"><i class="fas fa-rupee-sign"></i> <span id="nav-prices">ధరలు</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="weather-section">
+        <h3 id="weather-title" style="color: #2e8b57; text-align: center; margin-bottom: 10px;">నేటి వాతావరణం (Rain Forecast)</h3>
+        <a class="weatherwidget-io" href="https://forecast7.com/en/16d5481d53/bhimavaram/" data-label_1="BHIMAVARAM" data-label_2="WEATHER" data-theme="pure" >BHIMAVARAM WEATHER</a>
+        <script>
+        !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+        </script>
+    </div>
+
+    <div class="grid-container">
+      <div class="card">
+        <img src="https://up.yimg.com/ib/th/id/OIP.m60jgEIICibjIwby4KmNeAHaE8?pid=Api&rs=1&c=1&qlt=95&w=158&h=105" alt="Soil Testing">
+        <div class="card-content">
+          <h3 id="tip1-title">మట్టి పరీక్ష (Soil Test)</h3>
+          <p id="tip1-desc">పంట వేసే ముందు మట్టి పరీక్ష చేయించండి. దీనివల్ల ఎరువుల ఖర్చు తగ్గుతుంది. (Test soil before sowing to save fertilizer costs.)</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://up.yimg.com/ib/th/id/OIP.Noxbpl_JA_jMUBJ1xC4ifAHaE8?pid=Api&rs=1&c=1&qlt=95&w=150&h=100" alt="Drip Irrigation">
+        <div class="card-content">
+          <h3 id="tip2-title">నీటి యాజమాన్యం (Water Mgmt)</h3>
+          <p id="tip2-desc">వరి పొలాల్లో నీరు మరీ ఎక్కువ నిల్వ ఉంచవద్దు. ఆరుతడి పద్ధతి పాటించండి. (Avoid excess water stagnation in paddy fields.)</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://up.yimg.com/ib/th/id/OIP.gI0zpqEg3Qz0bVtQWVpMFgHaFT?pid=Api&rs=1&c=1&qlt=95&w=154&h=110" alt="Pest Control">
+        <div class="card-content">
+          <h3 id="tip3-title">చీడపీడల నివారణ (Pest Control)</h3>
+          <p id="tip3-desc">పురుగు మందులను వ్యవసాయ అధికారి సూచన మేరకే వాడండి. (Use pesticides only as per agricultural officer's advice.)</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 బాలుసుమూడి గ్రామ పోర్టల్</footer>
+
+  <script>
+    let isTelugu = true;
+    function toggleLanguage() {
+      isTelugu = !isTelugu;
+      document.querySelector('.lang-toggle').innerText = isTelugu ? 'English' : 'తెలుగు';
+      document.getElementById('page-title').innerText = isTelugu ? 'బాలుసుమూడి వ్యవసాయ సమాచారం' : 'Balusumoodi Farming Info';
+      document.getElementById('nav-home').innerText = isTelugu ? 'హోం' : 'Home';
+      document.getElementById('nav-schemes').innerText = isTelugu ? 'పథకాలు' : 'Schemes';
+      document.getElementById('nav-news').innerText = isTelugu ? 'వార్తలు' : 'News';
+      document.getElementById('nav-prices').innerText = isTelugu ? 'ధరలు' : 'Prices';
+      document.getElementById('weather-title').innerText = isTelugu ? 'నేటి వాతావరణం (Rain Forecast)' : 'Today\'s Weather (Rain Forecast)';
+
+      document.getElementById('tip1-title').innerText = isTelugu ? 'మట్టి పరీక్ష (Soil Test)' : 'Soil Testing';
+      document.getElementById('tip1-desc').innerText = isTelugu ? 'పంట వేసే ముందు మట్టి పరీక్ష చేయించండి. దీనివల్ల ఎరువుల ఖర్చు తగ్గుతుంది.' : 'Test soil before sowing. This reduces fertilizer costs.';
+      document.getElementById('tip2-title').innerText = isTelugu ? 'నీటి యాజమాన్యం (Water Mgmt)' : 'Water Management';
+      document.getElementById('tip2-desc').innerText = isTelugu ? 'వరి పొలాల్లో నీరు మరీ ఎక్కువ నిల్వ ఉంచవద్దు. ఆరుతడి పద్ధతి పాటించండి.' : 'Avoid excess water stagnation in paddy fields. Use alternate wetting and drying.';
+      document.getElementById('tip3-title').innerText = isTelugu ? 'చీడపీడల నివారణ (Pest Control)' : 'Pest Control';
+      document.getElementById('tip3-desc').innerText = isTelugu ? 'పురుగు మందులను వ్యవసాయ అధికారి సూచన మేరకే వాడండి.' : 'Use pesticides only as per agricultural officer\'s advice.';
+    }
+  </script>
+</body>
+</html>

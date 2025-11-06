@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>బాలుసుమూడి ధరలు | Balusumoodi Prices</title>
+  <link rel="icon" href="https://img.icons8.com/color/48/village.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; margin: 0; padding: 0; }
+    header { background: #e67e22; color: white; text-align: center; padding: 1rem; position: relative; }
+    .lang-toggle {
+      position: absolute; right: 15px; top: 15px;
+      background: white; color: #e67e22; padding: 5px 12px;
+      cursor: pointer; border-radius: 20px; font-weight: bold;
+    }
+    nav { margin-top: 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    nav a { color:white; text-decoration:none; padding: 8px 15px; border: 1px solid white; border-radius: 20px; transition: 0.3s; }
+    nav a:hover { background: white; color: #e67e22; }
+    main { padding: 2rem; max-width: 1000px; margin: auto; }
+    select { padding: 10px; font-size: 16px; width: 100%; max-width: 400px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #ccc; }
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background-color: #e67e22; color: white; }
+    footer { background: #e67e22; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle" onclick="toggleLanguage()">English</div>
+  <header>
+    <h1 id="page-title">బాలుసుమూడి మార్కెట్ ధరలు</h1>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i> <span id="nav-home">హోం</span></a>
+      <a href="schemes.html"><i class="fas fa-landmark"></i> <span id="nav-schemes">పథకాలు</span></a>
+      <a href="farming.html"><i class="fas fa-tractor"></i> <span id="nav-farming">వ్యవసాయం</span></a>
+      <a href="health.html"><i class="fas fa-notes-medical"></i> <span id="nav-health">ఆరోగ్యం</span></a>
+      <a href="news.html"><i class="fas fa-newspaper"></i> <span id="nav-news">వార్తలు</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <label for="marketSelect" style="font-weight:bold; display:block; margin-bottom:10px;" id="label-market">మార్కెట్ ఎంచుకోండి (Select Market):</label>
+    <select id="marketSelect">
+      <option value="">-- Loading Markets... --</option>
+    </select>
+
+    <div class="table-container">
+      <table id="pricesTable">
+        <thead>
+          <tr>
+            <th id="th-crop">పంట (Crop)</th>
+            <th id="th-min">కనిష్ఠ ధర (Min)</th>
+            <th id="th-max">గరిష్ఠ ధర (Max)</th>
+            <th id="th-modal">మోడల్ ధర (Modal)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="4" style="text-align:center;">దయచేసి మార్కెట్ ఎంపిక చేయండి (Select a market above)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 బాలుసుమూడి గ్రామ పోర్టల్</footer>
+
+  <script>
+    let isTelugu = true;
+    function toggleLanguage() {
+        isTelugu = !isTelugu;
+        document.querySelector('.lang-toggle').innerText = isTelugu ? 'English' : 'తెలుగు';
+        document.getElementById('page-title').innerText = isTelugu ? 'బాలుసుమూడి మార్కెట్ ధరలు' : 'Balusumoodi Market Prices';
+        document.getElementById('nav-home').innerText = isTelugu ? 'హోం' : 'Home';
+        document.getElementById('nav-schemes').innerText = isTelugu ? 'పథకాలు' : 'Schemes';
+        document.getElementById('nav-farming').innerText = isTelugu ? 'వ్యవసాయం' : 'Farming';
+        document.getElementById('nav-health').innerText = isTelugu ? 'ఆరోగ్యం' : 'Health';
+        document.getElementById('nav-news').innerText = isTelugu ? 'వార్తలు' : 'News';
+        document.getElementById('label-market').innerText = isTelugu ? 'మార్కెట్ ఎంచుకోండి:' : 'Select Market:';
+        document.getElementById('th-crop').innerText = isTelugu ? 'పంట (Crop)' : 'Crop';
+        document.getElementById('th-min').innerText = isTelugu ? 'కనిష్ఠ ధర (Min)' : 'Min Price';
+        document.getElementById('th-max').innerText = isTelugu ? 'గరిష్ఠ ధర (Max)' : 'Max Price';
+        document.getElementById('th-modal').innerText = isTelugu ? 'మోడల్ ధర (Modal)' : 'Modal Price';
+    }
+
+    const marketSelect = document.getElementById("marketSelect");
+    const tableBody = document.getElementById("tableBody");
+
+    // Using data.gov.in API for real-time prices (filtered for AP)
+    const apiKey = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b";
+    const apiURL = "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&api-key=" + apiKey + "&filters[state]=Andhra%20Pradesh&limit=1000";
+
+    let marketData = [];
+
+    async function loadMarketList() {
+      try {
+        const res = await fetch(apiURL);
+        const data = await res.json();
+        marketData = data.records;
+
+        const markets = [...new Set(marketData.map(r => r.market))].sort();
+        marketSelect.innerHTML = '<option value="">-- మార్కెట్ ఎంచుకోండి (Select) --</option>';
+        markets.forEach(market => {
+          const option = document.createElement("option");
+          option.value = market;
+          option.textContent = market;
+          marketSelect.appendChild(option);
+        });
+      } catch (error) {
+        console.error("Error fetching markets:", error);
+        marketSelect.innerHTML = '<option>Error loading markets (Try refreshing)</option>';
+      }
+    }
+
+    function displayPrices(selectedMarket) {
+      if (!selectedMarket) {
+          tableBody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>దయచేసి మార్కెట్ ఎంపిక చేయండి (Select a market above)</td></tr>";
+          return;
+      }
+
+      const filteredRecords = marketData.filter(r => r.market === selectedMarket);
+      if (filteredRecords.length === 0) {
+        tableBody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>సమాచారం అందుబాటులో లేదు (No data available)</td></tr>";
+        return;
+      }
+
+      tableBody.innerHTML = "";
+      filteredRecords.forEach(r => {
+        const row = `<tr>
+          <td><strong>${r.commodity}</strong> <br><small>(${r.variety})</small></td>
+          <td>₹${r.min_price}</td>
+          <td>₹${r.max_price}</td>
+          <td style="font-weight:bold; color:#e67e22;">₹${r.modal_price}</td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    marketSelect.addEventListener("change", (e) => {
+      displayPrices(e.target.value);
+    });
+
+    // Load data on page start
+    loadMarketList();
+  </script>
+</body>
+</html>
